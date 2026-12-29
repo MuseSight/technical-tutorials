@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ page.title | default: site.title | escape }}</title>
+  <meta name="description" content="{{ site.description | escape }}">
+  <style>
+    :root{color-scheme:light dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.7}
+    body{max-width:900px;margin:0 auto;padding:28px 24px 64px;background:#fff;color:#202630}
+    header{border-bottom:1px solid #d9dee5;padding-bottom:16px;margin-bottom:32px}
+    header a{font-weight:700;text-decoration:none}a{color:#175caa}h1,h2,h3{line-height:1.3}h1{font-size:2rem}h2{margin-top:2rem}
+    pre{padding:18px;overflow:auto;border-radius:8px;background:#f2f4f7}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em}
+    table{display:block;overflow:auto;border-collapse:collapse;width:100%}th,td{border:1px solid #d9dee5;padding:10px;text-align:left;vertical-align:top}th{background:#f2f4f7}
+    blockquote{border-left:3px solid #8aa6c9;margin-left:0;padding-left:18px}img{max-width:100%}
+    @media(prefers-color-scheme:dark){body{background:#14191f;color:#e1e6ed}a{color:#8bbdff}header,th,td{border-color:#39424e}pre,th{background:#202832}}
+  </style>
+</head>
+<body>
+  <header><a href="{{ '/' | relative_url }}">Technical Tutorials</a></header>
+  <main>{{ content }}</main>
+</body>
+</html>

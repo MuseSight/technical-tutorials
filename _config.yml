@@ -1,0 +1,10 @@
+title: Technical Tutorials
+description: Practical tutorials on Python, proxy configuration, and reliable data collection.
+baseurl: /technical-tutorials
+markdown: kramdown
+highlighter: rouge
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
