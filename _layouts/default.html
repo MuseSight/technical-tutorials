@@ -6,11 +6,12 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="site-revision" content="{{ site.github.build_revision | escape }}">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{{ title | escape }} · MuseSight</title>
   <meta name="description" content="{{ summary | escape_once }}">
   <link rel="canonical" href="{{ canonical | escape }}">
-  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.github.build_revision | slice: 0, 10 }}">
   <link rel="sitemap" type="application/xml" href="{{ '/sitemap.xml' | absolute_url }}">
   <meta property="og:site_name" content="MuseSight · Technical Tutorials">
   <meta property="og:title" content="{{ title | escape }}">

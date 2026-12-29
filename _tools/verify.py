@@ -12,6 +12,7 @@ from xml.etree import ElementTree
 
 SITE = 'https://musesight.github.io/technical-tutorials/'
 SOURCE = 'https://github.com/MuseSight/technical-tutorials/blob/main/'
+REVISION = os.getenv('GITHUB_SHA', '')
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -20,8 +21,10 @@ class Page(HTMLParser):
         super().__init__()
         self.links, self.meta, self.canonicals = set(), {}, []
         self.ld = self.title = self.tag = ''
-        self.feed(fetch(url).decode('utf-8'))
+        self.feed(fetch(url + ('?v=' + REVISION if REVISION else '')).decode('utf-8'))
         self.close()
+        if REVISION and self.meta.get('site-revision') != REVISION:
+            raise ValueError(f'Waiting for {REVISION[:10]} at {url}')
         if self.canonicals != [url] or not self.meta.get('description'):
             raise ValueError(f'Check canonical or description: {url}')
 
@@ -59,7 +62,7 @@ def fetch(url):
 def check():
     home = Page(SITE)
     topics = Page(SITE + 'topics.html')
-    sitemap = ElementTree.fromstring(fetch(SITE + 'sitemap.xml'))
+    sitemap = ElementTree.fromstring(fetch(SITE + 'sitemap.xml?v=' + REVISION))
     locations = {loc.text for loc in sitemap.findall('.//{*}loc')}
     if not {SITE, SITE + 'topics.html'} <= locations:
         raise ValueError('Missing site index in sitemap')
@@ -89,12 +92,12 @@ def check():
 
 
 if __name__ == '__main__':
-    for attempt in range(5):
+    for attempt in range(16):
         try:
             report = check()
             break
         except (OSError, ValueError, KeyError, ElementTree.ParseError) as error:
-            if attempt == 4:
+            if attempt == 15:
                 raise
             print(f'Waiting for the published site: {error}', flush=True)
             time.sleep(15)
