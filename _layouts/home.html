@@ -1,0 +1,11 @@
+---
+layout: default
+---
+{% assign tutorials = site.pages | where: 'layout', 'tutorial' | sort: 'published_at' | reverse %}
+<section class="intro">
+  <div class="eyebrow">MuseSight / Field notes</div>
+  <h1>Technical Tutorials</h1>
+  <p>Practical guides to Python, networking, and reliable data collection. Start with a real problem, then test the solution.</p>
+</section>
+<div class="section-head"><h2>Latest tutorials</h2><a href="{{ '/topics.html' | relative_url }}">Browse by topic →</a></div>
+{% for item in tutorials %}{% include entry.html %}{% endfor %}

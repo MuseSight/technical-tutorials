@@ -1,0 +1,13 @@
+---
+layout: default
+title: Topics
+description: Browse MuseSight tutorials by subject, from choosing a network connection to saving and resuming a data collection job.
+---
+{% assign tutorials = site.pages | where: 'layout', 'tutorial' | sort: 'published_at' | reverse %}
+{% assign groups = tutorials | group_by: 'topic' | sort: 'name' %}
+<section class="intro"><div class="eyebrow">Tutorial index</div><h1>Topics</h1>
+<nav class="topics" aria-label="Topics">{% for group in groups %}<a href="#{{ group.name | slugify }}">{{ group.name | escape }} ({{ group.size }})</a>{% endfor %}</nav></section>
+{% for group in groups %}
+<section id="{{ group.name | slugify }}"><div class="section-head"><h2>{{ group.name | escape }}</h2></div>
+{% for item in group.items %}{% include entry.html %}{% endfor %}</section>
+{% endfor %}

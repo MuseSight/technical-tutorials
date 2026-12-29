@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<article class="reading">
+  <div class="byline">
+    <a class="topic" href="{{ '/topics.html' | relative_url }}#{{ page.topic | slugify }}">{{ page.topic | escape }}</a>
+    <span>By {{ page.author | default: site.author | escape }}</span>
+    {% if page.published_at %}<time datetime="{{ page.published_at | date_to_xmlschema }}">{{ page.published_at | date: '%b %-d, %Y' }}</time>{% endif %}
+    {% if page.updated_at %}<span>Updated {{ page.updated_at | date: '%b %-d, %Y' }}</span>{% endif %}
+  </div>
+  <div class="prose">{{ content }}</div>
+  <div class="source"><a href="{{ site.source_root }}{{ page.path | escape }}">View Markdown on GitHub ↗</a><a href="{{ '/' | relative_url }}">All tutorials →</a></div>
+</article>

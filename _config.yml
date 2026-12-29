@@ -1,10 +1,18 @@
 title: Technical Tutorials
-description: Practical tutorials on Python, proxy configuration, and reliable data collection.
+author: MuseSight
+description: Practical tutorials on Python, networking, and reliable data collection, with runnable examples and troubleshooting checklists.
+url: https://musesight.github.io
 baseurl: /technical-tutorials
+repository: MuseSight/technical-tutorials
+source_root: https://github.com/MuseSight/technical-tutorials/blob/main/
 markdown: kramdown
 highlighter: rouge
+exclude: [README.md, _tools, .github]
+titles_from_headings:
+  strip_title: false
 defaults:
   - scope:
-      path: ""
+      path: "*.md"
     values:
-      layout: default
+      layout: tutorial
+      topic: General

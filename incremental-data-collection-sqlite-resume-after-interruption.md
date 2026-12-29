@@ -1,5 +1,9 @@
 ---
 title: "Incremental Data Collection with SQLite: How to Resume After an Interruption"
+layout: tutorial
+topic: Data collection
+description: Save records and checkpoints in one SQLite transaction. Run a Python example, simulate a failure, and verify that the next batch resumes safely.
+published_at: "2026-12-29T08:43:36Z"
 ---
 
 # Incremental Data Collection with SQLite: How to Resume After an Interruption

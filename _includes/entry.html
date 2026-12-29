@@ -1,0 +1,7 @@
+<article class="entry">
+  <div class="meta"><a class="topic" href="{{ '/topics.html' | relative_url }}#{{ item.topic | slugify }}">{{ item.topic | escape }}</a>
+  {% if item.published_at %}<time datetime="{{ item.published_at | date_to_xmlschema }}">{{ item.published_at | date: '%b %-d, %Y' }}</time>{% endif %}</div>
+  <div><h3><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h3>
+  {% capture synopsis %}{% include summary.html %}{% endcapture %}<p>{{ synopsis | escape_once }}</p>
+  <div class="actions"><a href="{{ item.url | relative_url }}">Read tutorial →</a><a href="{{ site.source_root }}{{ item.path | escape }}">Markdown ↗</a></div></div>
+</article>

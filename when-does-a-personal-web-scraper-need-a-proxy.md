@@ -1,5 +1,9 @@
 ---
 title: "When Does a Personal Web Scraper Need a Proxy? Direct Connections, Fixed Egress, and Rotating Egress"
+layout: tutorial
+topic: Networking
+description: Decide when a scraper can connect directly, when an API requires fixed egress, and when rotating exits help with authorized tests.
+published_at: "2026-12-29T08:43:36Z"
 ---
 
 # When Does a Personal Web Scraper Need a Proxy? Direct Connections, Fixed Egress, and Rotating Egress

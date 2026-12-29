@@ -1,0 +1,13 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{ '/' | absolute_url | xml_escape }}</loc></url>
+  <url><loc>{{ '/topics.html' | absolute_url | xml_escape }}</loc></url>
+  {% assign tutorials = site.pages | where: 'layout', 'tutorial' %}
+  {% for item in tutorials %}
+  {% assign changed = item.updated_at | default: item.published_at %}
+  <url><loc>{{ item.url | absolute_url | xml_escape }}</loc>{% if changed %}<lastmod>{{ changed | date_to_xmlschema }}</lastmod>{% endif %}</url>
+  {% endfor %}
+</urlset>
